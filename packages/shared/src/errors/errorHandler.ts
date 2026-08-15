@@ -1,7 +1,6 @@
 
 import { Request, Response, NextFunction } from "express";
 import { AppError } from "./AppError";
-import { success } from "zod";
 export function errorHandler(
     err: unknown,
     _req: Request,
