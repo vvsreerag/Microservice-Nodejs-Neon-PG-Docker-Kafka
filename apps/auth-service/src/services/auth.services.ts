@@ -1,9 +1,8 @@
 import { RegisterInput, LoginInput } from "../schemas/auth.schemas";
 import { findByEmail, createUser, findUserById } from "../repository/user.repository";
-import { AppError } from "shared";
+import { AppError, signToken } from "shared";
 import bcrypt from "bcryptjs";
 import { convertToPublicUser } from "../utils/auth.utils";
-import { signToken } from "../types/jwt";
 
 
 export async function register(input: RegisterInput) {

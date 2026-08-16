@@ -5,3 +5,6 @@ export { successResponse, failResponse } from "./response/response";
 export { logger } from "./logger/logger";
 export { httpLogger } from "./logger/httpLogger";
 export { validateBody } from "./validation/validateBody";
+export { JwtPayload, UserRole } from "./auth/types";
+export { signToken, verifyToken } from "./auth/jwt";
+export { requireGatewaySecret } from "./auth/gatewayAuth";

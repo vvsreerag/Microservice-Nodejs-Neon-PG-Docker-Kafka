@@ -1,7 +1,7 @@
 import { config } from "dotenv";
 import express from "express";
 import { resolve } from "node:path";
-import { AppError, errorHandler, httpLogger, logger, successResponse } from "shared";
+import { AppError, errorHandler, httpLogger, logger, requireGatewaySecret, successResponse } from "shared";
 
 import authRoutes from "./routes/auth.routes";
 config({ path: resolve(process.cwd(), ".env") });
@@ -20,7 +20,7 @@ app.get("/health", (_req, res) => {
     });
 });
 
-app.use("/auth", authRoutes);
+app.use("/auth", requireGatewaySecret, authRoutes);
 
 app.use((_req, _res, next) => {
     next(new AppError(404, "Requested route not found"));
